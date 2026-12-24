@@ -5,14 +5,14 @@ namespace Differ\Differ;
 use RuntimeException;
 use stdClass;
 
-use function Differ\Parsers\parseFile;
+use function Differ\Parsers\parse;
 
 function genDiff(string $pathToFile1, string $pathToFile2): string
 {
-    $first = parseFile($pathToFile1);
-    $second = parseFile($pathToFile2);
+    $first = readData($pathToFile1);
+    $second = readData($pathToFile2);
     if (!$first instanceof stdClass || !$second instanceof stdClass) {
-        throw new RuntimeException('Both files must contain JSON objects');
+        throw new RuntimeException('Both files must contain mappings');
     }
 
     $firstValues = get_object_vars($first);
@@ -25,7 +25,7 @@ function genDiff(string $pathToFile1, string $pathToFile2): string
         $inSecond = array_key_exists($key, $secondValues);
 
         if ($inFirst && $inSecond && $firstValues[$key] === $secondValues[$key]) {
-            return "  {$key}: " . formatValue($firstValues[$key]);
+            return "    {$key}: " . formatValue($firstValues[$key]);
         }
 
         $removed = $inFirst ? "  - {$key}: " . formatValue($firstValues[$key]) : '';
@@ -35,6 +35,22 @@ function genDiff(string $pathToFile1, string $pathToFile2): string
     }, $keys);
 
     return implode("\n", ['{', ...$lines, '}']);
+}
+
+function readData(string $path): mixed
+{
+    $content = @file_get_contents($path);
+    if ($content === false) {
+        throw new RuntimeException("Unable to read file: {$path}");
+    }
+
+    $format = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+    try {
+        return parse($content, $format);
+    } catch (RuntimeException $error) {
+        throw new RuntimeException("{$path}: " . $error->getMessage(), 0, $error);
+    }
 }
 
 function formatValue(mixed $value): string

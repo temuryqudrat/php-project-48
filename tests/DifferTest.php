@@ -2,6 +2,7 @@
 
 namespace Differ\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -11,12 +12,13 @@ final class DifferTest extends TestCase
 {
     private const FIXTURES = __DIR__ . '/fixtures/';
 
-    public function testFlatJsonDiff(): void
+    #[DataProvider('flatFiles')]
+    public function testFlatDiff(string $first, string $second): void
     {
         $expected = <<<'DIFF'
         {
           - follow: false
-          host: hexlet.io
+            host: hexlet.io
           - proxy: 123.234.53.22
           - timeout: 50
           + timeout: 20
@@ -24,16 +26,25 @@ final class DifferTest extends TestCase
         }
         DIFF;
 
-        self::assertSame($expected, genDiff(self::FIXTURES . 'file1.json', self::FIXTURES . 'file2.json'));
+        self::assertSame($expected, genDiff(self::FIXTURES . $first, self::FIXTURES . $second));
+    }
+
+    public static function flatFiles(): array
+    {
+        return [
+            'JSON' => ['file1.json', 'file2.json'],
+            'YAML' => ['file1.yml', 'file2.yaml'],
+            'mixed formats' => ['file1.json', 'file2.yaml'],
+        ];
     }
 
     public function testIdenticalFiles(): void
     {
         $expected = <<<'DIFF'
         {
-          host: hexlet.io
-          timeout: 20
-          verbose: true
+            host: hexlet.io
+            timeout: 20
+            verbose: true
         }
         DIFF;
 
@@ -58,10 +69,18 @@ final class DifferTest extends TestCase
         genDiff(self::FIXTURES . 'invalid.json', self::FIXTURES . 'file2.json');
     }
 
+    public function testInvalidYaml(): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Invalid YAML');
+
+        genDiff(self::FIXTURES . 'invalid.yaml', self::FIXTURES . 'file2.yaml');
+    }
+
     public function testJsonMustContainAnObject(): void
     {
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Both files must contain JSON objects');
+        $this->expectExceptionMessage('Both files must contain mappings');
 
         genDiff(self::FIXTURES . 'file1.json', self::FIXTURES . 'list.json');
     }

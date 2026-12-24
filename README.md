@@ -34,9 +34,12 @@ export PATH="$PWD/bin:$PATH"
 ```bash
 gendiff -h
 gendiff file1.json file2.json
+gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 ```
 
 [Запись asciinema со сравнением JSON-файлов](https://asciinema.org/a/sM6xno7P164k0G6F)
+
+[Запись asciinema со сравнением YAML-файлов](https://asciinema.org/a/P5mUS30MqFhmp8e7)
 
 ### Вызов из PHP
 
