@@ -1,0 +1,10 @@
+{
+    "name": "hexlet/code",
+    "description": "Generate diff between configuration files",
+    "type": "project",
+    "bin": ["bin/gendiff"],
+    "require": {
+        "docopt/docopt": "^1.0.6"
+    },
+    "license": "MIT"
+}

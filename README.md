@@ -18,11 +18,14 @@
 ```bash
 git clone https://github.com/temuryqudrat/php-project-48.git
 cd php-project-48
+composer install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+./bin/gendiff -h
+```
 
 ---
 

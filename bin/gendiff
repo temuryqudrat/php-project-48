@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+
+require_once $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
+
+$help = <<<'HELP'
+Generate diff
+
+Usage:
+  gendiff (-h|--help)
+  gendiff (-v|--version)
+
+Options:
+  -h --help                     Show this screen
+  -v --version                  Show version
+HELP;
+
+Docopt::handle($help, ['version' => 'gendiff 0.1.0']);
