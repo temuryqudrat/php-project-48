@@ -3,18 +3,18 @@
 [![hexlet-check](https://github.com/temuryqudrat/php-project-48/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/temuryqudrat/php-project-48/actions)
 [![CI](https://github.com/temuryqudrat/php-project-48/actions/workflows/ci.yml/badge.svg)](https://github.com/temuryqudrat/php-project-48/actions/workflows/ci.yml)
 
-В этом проекте отрабатывается работа с коллекциями. Изучаются способы построения и обхода деревьев. Вы познакомитесь с разными форматами данных (json, yml), научитесь их парсить и формировать. Начнете писать тесты (PHPUnit) и освоите разработку через них. Познакомитесь с непрерывной интеграцией (CI) и элементами экстремального программирования (XP). Прокачаете ООП мышление.
+Gendiff — консольная утилита и библиотека для сравнения конфигурационных файлов. Она принимает JSON и YAML, сравнивает вложенные данные и выводит отчёт в формате `stylish`, `plain` или `json`.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/php
 Как это должно работать: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
 
-## Стек
+## Требования
 
-- PHP
+- PHP CLI 8.2 или новее
+- Composer 2
+- GNU Make для команд `make`
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/temuryqudrat/php-project-48.git
