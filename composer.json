@@ -7,6 +7,7 @@
         "files": [
             "src/Parsers.php",
             "src/Diff.php",
+            "src/Formatters/Json.php",
             "src/Formatters/Plain.php",
             "src/Formatters/Stylish.php",
             "src/Formatters.php",

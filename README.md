@@ -37,6 +37,7 @@ gendiff file1.json file2.json
 gendiff tests/fixtures/file1.json tests/fixtures/file2.json
 gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 gendiff --format plain tests/fixtures/file1.json tests/fixtures/file2.json
+gendiff --format json file1.json file2.json
 ```
 
 [Запись asciinema со сравнением JSON-файлов](https://asciinema.org/a/sM6xno7P164k0G6F)
@@ -48,6 +49,8 @@ gendiff --format plain tests/fixtures/file1.json tests/fixtures/file2.json
 [Запись asciinema с рекурсивным сравнением JSON-файлов](https://asciinema.org/a/JqzjjIa8bLB68SgZ)
 
 [Запись asciinema с форматом plain](https://asciinema.org/a/DdRVyh5bLu8B4F4h)
+
+[Запись asciinema с выводом отчёта в JSON](https://asciinema.org/a/NO3YThSuhUwDkeRC)
 
 ### Вызов из PHP
 

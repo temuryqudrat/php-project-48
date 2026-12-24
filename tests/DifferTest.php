@@ -30,6 +30,24 @@ final class DifferTest extends TestCase
         self::assertSame($expected, $actual . "\n");
     }
 
+    #[DataProvider('nestedFiles')]
+    public function testNestedJsonDiff(string $first, string $second): void
+    {
+        $expected = file_get_contents(self::FIXTURES . 'diff.json');
+        $actual = genDiff(self::FIXTURES . $first, self::FIXTURES . $second, 'json');
+
+        self::assertJsonStringEqualsJsonString($expected, $actual);
+    }
+
+    #[DataProvider('nestedFiles')]
+    public function testDefaultFormatIsStylish(string $first, string $second): void
+    {
+        $expected = file_get_contents(self::FIXTURES . 'stylish.txt');
+        $actual = genDiff(self::FIXTURES . $first, self::FIXTURES . $second);
+
+        self::assertSame($expected, $actual . "\n");
+    }
+
     public function testPlainDiffForIdenticalFilesIsEmpty(): void
     {
         $path = self::FIXTURES . 'file1.json';
