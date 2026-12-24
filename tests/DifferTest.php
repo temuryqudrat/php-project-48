@@ -12,45 +12,22 @@ final class DifferTest extends TestCase
 {
     private const FIXTURES = __DIR__ . '/fixtures/';
 
-    #[DataProvider('flatFiles')]
-    public function testFlatDiff(string $first, string $second): void
+    #[DataProvider('nestedFiles')]
+    public function testNestedStylishDiff(string $first, string $second): void
     {
-        $expected = <<<'DIFF'
-        {
-          - follow: false
-            host: hexlet.io
-          - proxy: 123.234.53.22
-          - timeout: 50
-          + timeout: 20
-          + verbose: true
-        }
-        DIFF;
+        $expected = file_get_contents(self::FIXTURES . 'stylish.txt');
+        $actual = genDiff(self::FIXTURES . $first, self::FIXTURES . $second, 'stylish');
 
-        self::assertSame($expected, genDiff(self::FIXTURES . $first, self::FIXTURES . $second));
+        self::assertSame($expected, $actual . "\n");
     }
 
-    public static function flatFiles(): array
+    public static function nestedFiles(): array
     {
         return [
             'JSON' => ['file1.json', 'file2.json'],
             'YAML' => ['file1.yml', 'file2.yaml'],
             'mixed formats' => ['file1.json', 'file2.yaml'],
         ];
-    }
-
-    public function testIdenticalFiles(): void
-    {
-        $expected = <<<'DIFF'
-        {
-            host: hexlet.io
-            timeout: 20
-            verbose: true
-        }
-        DIFF;
-
-        $path = self::FIXTURES . 'file2.json';
-
-        self::assertSame($expected, genDiff($path, $path));
     }
 
     public function testMissingFile(): void

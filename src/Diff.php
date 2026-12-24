@@ -28,6 +28,10 @@ function buildDiff(mixed $first, mixed $second): array
         $oldValue = $firstValues[$key];
         $newValue = $secondValues[$key];
 
+        if ($oldValue instanceof stdClass && $newValue instanceof stdClass) {
+            return ['key' => $key, 'type' => 'nested', 'children' => buildDiff($oldValue, $newValue)];
+        }
+
         if ($oldValue === $newValue) {
             return ['key' => $key, 'type' => 'unchanged', 'value' => $oldValue];
         }
