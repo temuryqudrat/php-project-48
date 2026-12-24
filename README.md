@@ -41,6 +41,8 @@ gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 
 [Запись asciinema со сравнением YAML-файлов](https://asciinema.org/a/P5mUS30MqFhmp8e7)
 
+[Запись asciinema с форматом stylish по умолчанию и явным выбором](https://asciinema.org/a/ipLeygj8eCkGZKc5)
+
 ### Вызов из PHP
 
 ```php

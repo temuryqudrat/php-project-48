@@ -4,7 +4,7 @@
     "type": "project",
     "bin": ["bin/gendiff"],
     "autoload": {
-        "files": ["src/Parsers.php", "src/Differ.php"]
+        "files": ["src/Parsers.php", "src/Diff.php", "src/Formatters.php", "src/Differ.php"]
     },
     "require": {
         "docopt/docopt": "^1.0.6",

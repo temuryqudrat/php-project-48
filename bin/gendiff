@@ -22,7 +22,7 @@ HELP;
 $args = Docopt::handle($help, ['version' => 'gendiff 0.1.0']);
 
 try {
-    echo genDiff($args['<firstFile>'], $args['<secondFile>']), PHP_EOL;
+    echo genDiff($args['<firstFile>'], $args['<secondFile>'], $args['--format']), PHP_EOL;
 } catch (RuntimeException $error) {
     fwrite(STDERR, $error->getMessage() . PHP_EOL);
     exit(1);
