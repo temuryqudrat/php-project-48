@@ -21,6 +21,30 @@ final class DifferTest extends TestCase
         self::assertSame($expected, $actual . "\n");
     }
 
+    #[DataProvider('nestedFiles')]
+    public function testNestedPlainDiff(string $first, string $second): void
+    {
+        $expected = file_get_contents(self::FIXTURES . 'plain.txt');
+        $actual = genDiff(self::FIXTURES . $first, self::FIXTURES . $second, 'plain');
+
+        self::assertSame($expected, $actual . "\n");
+    }
+
+    public function testPlainDiffForIdenticalFilesIsEmpty(): void
+    {
+        $path = self::FIXTURES . 'file1.json';
+
+        self::assertSame('', genDiff($path, $path, 'plain'));
+    }
+
+    public function testUnsupportedReportFormat(): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Unsupported report format: unknown');
+
+        genDiff(self::FIXTURES . 'file1.json', self::FIXTURES . 'file2.json', 'unknown');
+    }
+
     public static function nestedFiles(): array
     {
         return [
