@@ -1,6 +1,7 @@
 # Вычислитель отличий (PHP)
 
 [![hexlet-check](https://github.com/temuryqudrat/php-project-48/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/temuryqudrat/php-project-48/actions)
+[![CI](https://github.com/temuryqudrat/php-project-48/actions/workflows/ci.yml/badge.svg)](https://github.com/temuryqudrat/php-project-48/actions/workflows/ci.yml)
 
 В этом проекте отрабатывается работа с коллекциями. Изучаются способы построения и обхода деревьев. Вы познакомитесь с разными форматами данных (json, yml), научитесь их парсить и формировать. Начнете писать тесты (PHPUnit) и освоите разработку через них. Познакомитесь с непрерывной интеграцией (CI) и элементами экстремального программирования (XP). Прокачаете ООП мышление.
 
@@ -21,11 +22,45 @@ cd php-project-48
 composer install
 ```
 
+Для запуска `gendiff` по имени добавьте каталог `bin` в `PATH`.
+Выполните из корня проекта:
+
+```bash
+export PATH="$PWD/bin:$PATH"
+```
+
 ## Использование
 
 ```bash
-./bin/gendiff -h
+gendiff -h
+gendiff file1.json file2.json
 ```
+
+[Запись asciinema со сравнением JSON-файлов](https://asciinema.org/a/sM6xno7P164k0G6F)
+
+### Вызов из PHP
+
+```php
+<?php
+
+use function Differ\Differ\genDiff;
+
+require __DIR__ . '/vendor/autoload.php';
+
+echo genDiff('file1.json', 'file2.json'), PHP_EOL;
+```
+
+## Проверки
+
+```bash
+make lint
+make test
+make test-coverage
+```
+
+Для подсчёта покрытия нужен PCOV или Xdebug. Отчёт Clover сохраняется в
+`build/coverage.xml`. Минимальное покрытие строк по умолчанию — 80%, его можно
+задать через `COVERAGE_MIN`.
 
 ---
 

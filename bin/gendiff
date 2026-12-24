@@ -1,10 +1,9 @@
 #!/usr/bin/env php
 <?php
 
-use function Differ\Parsers\parseFile;
+use function Differ\Differ\genDiff;
 
 require_once $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../src/Parsers.php';
 
 $help = <<<'HELP'
 Generate diff
@@ -23,9 +22,7 @@ HELP;
 $args = Docopt::handle($help, ['version' => 'gendiff 0.1.0']);
 
 try {
-    $first = parseFile($args['<firstFile>']);
-    $second = parseFile($args['<secondFile>']);
-    var_dump($first, $second);
+    echo genDiff($args['<firstFile>'], $args['<secondFile>']), PHP_EOL;
 } catch (RuntimeException $error) {
     fwrite(STDERR, $error->getMessage() . PHP_EOL);
     exit(1);
