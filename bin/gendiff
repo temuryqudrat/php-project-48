@@ -3,7 +3,18 @@
 
 use function Differ\Differ\genDiff;
 
-require_once $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
+$autoloadPaths = [
+    $_composer_autoload_path ?? null,
+    __DIR__ . '/../../../autoload.php',
+    __DIR__ . '/../vendor/autoload.php',
+];
+
+foreach ($autoloadPaths as $autoloadPath) {
+    if ($autoloadPath !== null && is_file($autoloadPath)) {
+        require_once $autoloadPath;
+        break;
+    }
+}
 
 $help = <<<'HELP'
 Generate diff

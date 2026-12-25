@@ -13,14 +13,23 @@ function stylish(array $diff, int $depth = 0): string
     $lines = array_map(static function (array $node) use ($indent, $level): string {
         $key = $node['key'];
 
-        return match ($node['type']) {
-            'added' => "{$indent}+ {$key}: " . formatValue($node['value'], $level),
-            'removed' => "{$indent}- {$key}: " . formatValue($node['value'], $level),
-            'unchanged' => "{$indent}  {$key}: " . formatValue($node['value'], $level),
-            'changed' => "{$indent}- {$key}: " . formatValue($node['oldValue'], $level)
-                . "\n{$indent}+ {$key}: " . formatValue($node['newValue'], $level),
-            'nested' => "{$indent}  {$key}: " . stylish($node['children'], $level),
+        if ($node['type'] === 'changed') {
+            $oldValue = formatValue($node['oldValue'], $level);
+            $newValue = formatValue($node['newValue'], $level);
+
+            return "{$indent}- {$key}: {$oldValue}\n{$indent}+ {$key}: {$newValue}";
+        }
+
+        $marker = match ($node['type']) {
+            'added' => '+',
+            'removed' => '-',
+            'unchanged', 'nested' => ' ',
         };
+        $value = $node['type'] === 'nested'
+            ? stylish($node['children'], $level)
+            : formatValue($node['value'], $level);
+
+        return "{$indent}{$marker} {$key}: {$value}";
     }, $diff);
 
     return formatBlock($lines, $depth);
@@ -33,7 +42,11 @@ function formatValue(mixed $value, int $depth): string
         $indent = str_repeat(' ', $level * INDENT_SIZE);
         $properties = get_object_vars($value);
         $lines = array_map(
-            static fn ($key, $item): string => "{$indent}{$key}: " . formatValue($item, $level),
+            static function (int|string $key, mixed $item) use ($indent, $level): string {
+                $formatted = formatValue($item, $level);
+
+                return "{$indent}{$key}: {$formatted}";
+            },
             array_keys($properties),
             $properties
         );

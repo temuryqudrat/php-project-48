@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5a8b4cf25a5b635bc69b2ec9c62cecd3",
+    "content-hash": "6d133d3b2e3d6da180ae7f8f6bdeddc5",
     "packages": [
         {
             "name": "docopt/docopt",
@@ -2138,7 +2138,9 @@
     "stability-flags": [],
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": [],
+    "platform": {
+        "php": ">=8.2"
+    },
     "platform-dev": [],
     "plugin-api-version": "2.6.0"
 }

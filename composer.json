@@ -6,7 +6,6 @@
     "autoload": {
         "files": [
             "src/Parsers.php",
-            "src/Diff.php",
             "src/Formatters/Json.php",
             "src/Formatters/Plain.php",
             "src/Formatters/Stylish.php",
@@ -14,7 +13,13 @@
             "src/Differ.php"
         ]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Differ\\Tests\\": "tests/"
+        }
+    },
     "require": {
+        "php": ">=8.2",
         "docopt/docopt": "^1.0.6",
         "symfony/yaml": "^7.4"
     },

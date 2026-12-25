@@ -31,13 +31,14 @@ export PATH="$PWD/bin:$PATH"
 
 ## Использование
 
+[Итоговая демонстрация Gendiff на asciinema](https://asciinema.org/a/vwBMK5eWD16C8CSm) показывает сравнение JSON и YAML в форматах `stylish`, `plain` и `json`.
+
 ```bash
 gendiff -h
-gendiff file1.json file2.json
 gendiff tests/fixtures/file1.json tests/fixtures/file2.json
 gendiff tests/fixtures/file1.yml tests/fixtures/file2.yaml
 gendiff --format plain tests/fixtures/file1.json tests/fixtures/file2.json
-gendiff --format json file1.json file2.json
+gendiff --format json tests/fixtures/file1.json tests/fixtures/file2.json
 ```
 
 [Запись asciinema со сравнением JSON-файлов](https://asciinema.org/a/sM6xno7P164k0G6F)
@@ -61,7 +62,7 @@ use function Differ\Differ\genDiff;
 
 require __DIR__ . '/vendor/autoload.php';
 
-echo genDiff('file1.json', 'file2.json'), PHP_EOL;
+echo genDiff('tests/fixtures/file1.json', 'tests/fixtures/file2.json'), PHP_EOL;
 ```
 
 ## Проверки
