@@ -21,7 +21,8 @@
     "require": {
         "php": ">=8.2",
         "docopt/docopt": "^1.0.6",
-        "symfony/yaml": "^7.4"
+        "symfony/yaml": "^7.4",
+        "lstrojny/functional-php": "^1.18"
     },
     "license": "MIT",
     "require-dev": {
