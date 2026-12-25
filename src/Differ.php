@@ -11,22 +11,10 @@ use function Functional\sort as sortCollection;
 
 function genDiff(string $pathToFile1, string $pathToFile2, string $format = 'stylish'): string
 {
-    $first = parseFile($pathToFile1);
-    $second = parseFile($pathToFile2);
+    $first = parse(readData($pathToFile1), $pathToFile1);
+    $second = parse(readData($pathToFile2), $pathToFile2);
 
     return formatDiff(buildDiff($first, $second), $format);
-}
-
-function parseFile(string $path): mixed
-{
-    $content = readData($path);
-    $fileFormat = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-
-    try {
-        return parse($content, $fileFormat);
-    } catch (RuntimeException $error) {
-        throw new RuntimeException($path . ': ' . $error->getMessage(), 0, $error);
-    }
 }
 
 function readData(string $path): string
@@ -57,10 +45,10 @@ function buildDiff(mixed $first, mixed $second): array
     $firstValues = get_object_vars($first);
     $secondValues = get_object_vars($second);
     $keys = array_keys($firstValues + $secondValues);
-    $orderedKeys = sortCollection($keys, static fn (int|string $left, int|string $right): int => strcmp(
-        (string) $left,
-        (string) $right
-    ));
+    $orderedKeys = sortCollection(
+        $keys,
+        static fn (int|string $left, int|string $right): int => strcmp((string) $left, (string) $right)
+    );
 
     return array_map(static function (int|string $key) use ($firstValues, $secondValues): array {
         if (!array_key_exists($key, $firstValues)) {
